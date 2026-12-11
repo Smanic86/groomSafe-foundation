@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GroomSafe – Stage 1 Memberships</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <h1>GroomSafe</h1>
+  <p class="warning">Stage 1 foundation test. Use fictional records only. Supports salon memberships, groomer invites/removal, dogs, and append-only notes.</p>
+  <p id="status" role="status" aria-live="polite">Connect your test project.</p>
+
+  <section id="config">
+    <h2>1. Connect your test project</h2>
+    <form id="connectForm">
+      <label for="url">Supabase project URL</label>
+      <input id="url" type="url" required placeholder="https://YOUR-PROJECT.supabase.co">
+      <label for="key">Publishable or legacy anon key (NEVER a secret key)</label>
+      <input id="key" required autocomplete="off">
+      <button>Connect</button>
+    </form>
+    <p>Configuration and login are held in this tab's memory only.</p>
+  </section>
+
+  <section id="auth" hidden>
+    <h2>2. Sign in</h2>
+    <p>Sign in with a test account created in Supabase Authentication &gt; Users.</p>
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button>Sign in</button>
+    </form>
+  </section>
+
+  <section id="workspace" hidden>
+    <div class="row-between">
+      <div>
+        <h2 id="salonTitle">Your salon</h2>
+        <p id="roleBadge" class="muted"></p>
+      </div>
+      <button id="logout" type="button" class="secondary">Sign out</button>
+    </div>
+
+    <div id="invitesForMeBox" hidden>
+      <h3>Pending invitations for you</h3>
+      <ul id="myInvites"></ul>
+    </div>
+
+    <div id="salonSwitcher">
+      <label for="salonSelect">Active salon</label>
+      <select id="salonSelect"></select>
+    </div>
+
+    <!-- Hidden by default; app.js shows this only for your email -->
+    <div id="adminCreateSalon" hidden>
+      <form id="createSalonForm">
+        <label for="salonName">Create a fictional test salon (owner)</label>
+        <input id="salonName" required>
+        <button>Create salon</button>
+      </form>
+    </div>
+
+    <div id="salonContent">
+      <div id="inviteSection">
+        <h3>Salon team &amp; groomer invitations (Owner)</h3>
+        <form id="inviteForm">
+          <label for="inviteEmail">Invite groomer by test email</label>
+          <input id="inviteEmail" type="email" placeholder="groomer-test@example.com" required>
+          <button>Send groomer invite</button>
+        </form>
+        <h4>Sent invitations</h4>
+        <ul id="invitesList"></ul>
+        <h4>Current members</h4>
+        <ul id="membersList"></ul>
+      </div>
+
+      <div id="dogsSection">
+        <h3>Add a dog</h3>
+        <form id="dogForm">
+          <label for="dogName">Dog name</label>
+          <input id="dogName" required>
+          <label for="dogBreed">Breed (optional)</label>
+          <input id="dogBreed">
+          <button>Add dog</button>
+        </form>
+        <ul id="dogsList"></ul>
+        <h3 id="selectedDogTitle" class="selected-dog-title" aria-live="polite"></h3>
+        <section id="notesPanel" class="notes-panel" hidden aria-label="Dog notes area">
+          <form id="addNoteForm" class="note-form">
+            <label for="noteBody">Grooming note</label>
+            <textarea id="noteBody" name="body" rows="4" maxlength="5000" required></textarea>
+            <button type="submit">Add note</button>
+          </form>
+          <p id="notesPlaceholder" class="notes-panel-placeholder">No grooming notes yet for this dog.</p>
+          <ul id="notesList" class="notes-list"></ul>
+        </section>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
